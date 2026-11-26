@@ -127,7 +127,8 @@ class Search {
     );
 
     var uri =
-        Uri.https(_authority, _unencodedPathNearBySearch, queryParameters);
+        NetworkUtility.createUri(
+        proxyUrl, _authority, _unencodedPathNearBySearch, queryParameters);
     var response = await NetworkUtility.fetchUrl(uri, headers: headers);
     if (response != null) {
       return NearBySearchResponse.parseNearBySearchResult(response);
@@ -207,7 +208,8 @@ class Search {
       pagetoken,
     );
 
-    var uri = Uri.https(_authority, _unencodedPathTextSearch, queryParameters);
+    var uri = NetworkUtility.createUri(
+        proxyUrl, _authority, _unencodedPathTextSearch, queryParameters);
     var response = await NetworkUtility.fetchUrl(uri, headers: headers);
     if (response != null) {
       return TextSearchResponse.parseTextSearchResult(response);
@@ -330,7 +332,8 @@ class Search {
     );
 
     var uri =
-        Uri.https(_authority, _unencodedPathNearBySearch, queryParameters);
+        NetworkUtility.createUri(
+        proxyUrl, _authority, _unencodedPathNearBySearch, queryParameters);
     return await NetworkUtility.fetchUrl(uri, headers: headers);
   }
 
@@ -406,7 +409,8 @@ class Search {
       pagetoken,
     );
 
-    var uri = Uri.https(_authority, _unencodedPathTextSearch, queryParameters);
+    var uri = NetworkUtility.createUri(
+        proxyUrl, _authority, _unencodedPathTextSearch, queryParameters);
     return await NetworkUtility.fetchUrl(uri, headers: headers);
   }
 
